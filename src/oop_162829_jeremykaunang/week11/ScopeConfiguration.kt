@@ -8,4 +8,9 @@ fun main() {
         age = 25
     }
     println(user)
+
+    println("\n=== TEST WITH===")
+    with(user) {
+        println("User Detail -> Nama: $name, Umur: $age")
+    }
 }

@@ -37,3 +37,7 @@ fun main() {
 
     val totalPower = homeDevices.run { sumOf { it.powerLoad } }
     println("Total daya: $totalPower Watt")
+
+    println("\n=== SMART HOME DASHBOARD ===")
+    homeDevices.forEach { println(it.diagnose()) }
+}

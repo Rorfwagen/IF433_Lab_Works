@@ -17,4 +17,19 @@ fun dispenseKibble(requestedGram: Int, availableGram: Int, isJammed: Boolean): I
 }
 fun main() {
     var currentKibbleStock = 50
+
+    println("=== JADWAL MAKAN PAGI ===")
+    try {
+        currentKibbleStock = dispenseKibble(
+            requestedGram = 80,
+            availableGram = currentKibbleStock,
+            isJammed = false
+        )
+    } catch (e: DispenserJamException) {
+        println("Peringatan ke Pemilik: ${e.message}")
+    } catch (e: FoodEmptyException) {
+        println("Peringatan ke Pemilik: ${e.message}")
+    } catch (e: Exception) {
+        println("Terjadi kesalahan tidak terduga: ${e.message}")
+    }
 }

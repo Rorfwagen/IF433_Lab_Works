@@ -31,8 +31,11 @@ fun main() {
         println("Peringatan ke Pemilik: ${e.message}")
     } catch (e: Exception) {
         println("Terjadi kesalahan tidak terduga: ${e.message}")
+    }finally {
+        println("Siklus pengecekan dispenser pagi selesai.")
     }
-} finally {
-    println("Siklus pengecekan dispenser pagi selesai.")
-}
+    println("=== JADWAL MAKAN SORE ===")
+    runCatching {
+        dispenseKibble(requestedGram = 30, availableGram = 1000, isJammed = false)
+    }
 }

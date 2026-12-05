@@ -21,3 +21,4 @@ fun fromCsvTrade(line: String): TradeRecord? {
         pnl = parts[4].toDouble()
     )
 }
+

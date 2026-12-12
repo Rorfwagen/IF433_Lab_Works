@@ -64,3 +64,35 @@ class SafeOrderProcessor(
         notifier.sendNotification("Pesanan $itemName Anda telah dikonfirmasi!")
     }
 }
+
+interface PricingStrategy {
+    fun calculate(price: Double): Double
+}
+
+class RegularPricing : PricingStrategy {
+    override fun calculate(price: Double): Double = price
+}
+
+class VipPricing : PricingStrategy {
+    override fun calculate(price: Double): Double = price * 0.90
+}
+
+class SafeOrderProcessor(
+    val repo: OrderRepository,
+    val notifier: NotificationService
+) {
+    fun processOrder(itemName: String, basePrice: Double, pricing: PricingStrategy) {
+        val finalPrice = pricing.calculate(basePrice)
+        val customerType = pricing::class.simpleName ?: "Unknown"
+
+        println("Memproses pesanan $itemName seharga $finalPrice")
+        repo.saveOrder(itemName, finalPrice, customerType)
+        notifier.sendNotification("Pesanan $itemName Anda telah dikonfirmasi!")
+    }
+}
+
+fun main() {
+    val processor = SafeOrderProcessor(CsvOrderRepository(), EmailNotifier())
+    processor.processOrder("Laptop", 10_000_000.0, VipPricing())
+    processor.processOrder("Mouse", 150_000.0, RegularPricing())
+}
